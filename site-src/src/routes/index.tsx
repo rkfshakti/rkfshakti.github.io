@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { CONTACT_EMAIL, MAILTO, SITE_URL, GITHUB, LINKEDIN } from "@/content/site";
+import { CONTACT_EMAIL, MAILTO, SITE_URL, GITHUB, LINKEDIN, X_URL } from "@/content/site";
 
 const TITLE = "Shakti Prasad Mohapatra | Agentic AI & GenAI Architect";
 const DESC =
@@ -23,6 +23,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
       { name: "twitter:image", content: OG },
+      { name: "twitter:site", content: "@onemohapatra" },
     ],
     links: [{ rel: "canonical", href: SITE_URL }],
     scripts: [
@@ -92,6 +93,7 @@ const CERTS = [
     score: 952,
     issued: "1 Dec 2026",
     expires: "1 Dec 2027",
+    badgeId: "6489c937-f484-4c7c-9821-87e781d6fd83",
     url: "https://www.credly.com/badges/6489c937-f484-4c7c-9821-87e781d6fd83/public_url",
   },
   {
@@ -99,6 +101,7 @@ const CERTS = [
     score: 982,
     issued: "6 Sep 2026",
     expires: "6 Sep 2027",
+    badgeId: "ad6dc6d1-51f7-4f5a-82db-71a394705015",
     url: "https://www.credly.com/badges/ad6dc6d1-51f7-4f5a-82db-71a394705015/public_url",
   },
 ];
@@ -214,6 +217,15 @@ function Index() {
           <div className="grid gap-4 sm:grid-cols-2">
             {CERTS.map((c) => (
               <article key={c.name} className="rounded-lg border border-border bg-card p-6">
+                {/* Same frame Credly's embed.js would create, without running their script on this page. */}
+                <iframe
+                  src={`https://www.credly.com/embedded_badge/${c.badgeId}`}
+                  title={`${c.name} badge on Credly`}
+                  width={150}
+                  height={270}
+                  loading="lazy"
+                  className="mx-auto mb-4 block border-0"
+                />
                 <h3 className="font-serif text-xl font-semibold">{c.name}</h3>
                 <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                   <dt className="text-muted-foreground">Score</dt><dd className="font-mono font-semibold">{c.score}</dd>
@@ -343,6 +355,7 @@ function Index() {
           <p className="mt-8 flex justify-center gap-6">
             <Ext href={LINKEDIN} className={quiet}>LinkedIn</Ext>
             <Ext href={GITHUB} className={quiet}>GitHub</Ext>
+            <Ext href={X_URL} className={quiet}>X</Ext>
             <Ext href="https://github.com/sponsors/rkfshakti" className={quiet}>Sponsor</Ext>
           </p>
         </section>
