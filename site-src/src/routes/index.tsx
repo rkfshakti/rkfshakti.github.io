@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { CONTACT_EMAIL, MAILTO, SITE_URL, GITHUB, LINKEDIN, X_URL } from "@/content/site";
+import { CONTACT_EMAIL, MAILTO, SITE_URL, GITHUB, LINKEDIN, X_URL, DISCORD } from "@/content/site";
 
 const TITLE = "Shakti Prasad Mohapatra | Agentic AI & GenAI Architect";
 const DESC =
@@ -352,6 +352,7 @@ function Index() {
           </p>
           <div className="mt-10"><PrimaryButton>Discuss a role</PrimaryButton></div>
           <p className="mt-3 text-sm text-muted-foreground">{CONTACT_EMAIL}</p>
+          <p className="mt-1 text-sm text-muted-foreground">Discord: <span className="select-all">{DISCORD}</span></p>
           <p className="mt-8 flex justify-center gap-6">
             <Ext href={LINKEDIN} className={quiet}>LinkedIn</Ext>
             <Ext href={GITHUB} className={quiet}>GitHub</Ext>
