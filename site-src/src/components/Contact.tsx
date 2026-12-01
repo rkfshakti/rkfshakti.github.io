@@ -66,8 +66,8 @@ export function Contact() {
           </span>
           <span className="sticker">Hey, I'm Shakti</span>
           <figcaption>
-            <b>MBA, Liverpool Business School</b>
-            <small>Liverpool John Moores University</small>
+            <b>Alumni of Liverpool Business School</b>
+            <small>United Kingdom</small>
           </figcaption>
         </figure>
       </div>

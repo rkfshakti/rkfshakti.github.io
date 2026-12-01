@@ -100,6 +100,7 @@ const scrollAll = p => p.evaluate(async () => { document.documentElement.style.s
     const html = await (await p.request.get(URL_)).text();
     check(!html.includes('GenAI'), 'no "GenAI" in HTML'); check(!html.includes('Two Claude architect') && !html.includes('merged security fixes in openworker.</p>'), 'old closing headline removed');
     for (const gone of ['42001','1,500','official Hermes plugin catalog','as features','available in the Hermes Marketplace','were approved for']) check(!html.includes(gone), `removed wording: ${gone}`);
+    for (const gone of ['MBA','Liverpool John Moores']) check(!html.includes(gone), `removed wording: ${gone}`);
     check((await p.title()) === 'Shakti Prasad Mohapatra | Agentic AI Architect', 'title');
     const ld = JSON.parse(await p.$eval('script[type="application/ld+json"]', s => s.textContent)); check(ld.jobTitle === 'Agentic AI Architect', 'structured data job title');
     const hrefs = await p.$$eval('a[href]', a => a.map(x => x.getAttribute('href')));
@@ -107,7 +108,7 @@ const scrollAll = p => p.evaluate(async () => { document.documentElement.style.s
     check(hrefs.filter(u => u.startsWith('mailto:rkfshakti@gmail.com')).length === 1, 'one email button');
     const inBlock = await p.$$eval('#contact a[href]', a => a.map(x => x.getAttribute('href')));
     for (const u of ['mailto:rkfshakti@gmail.com','https://www.linkedin.com/in/oneshaktimohapatra','https://github.com/rkfshakti','https://x.com/onemohapatra','https://github.com/sponsors/rkfshakti','credly.com/badges/6489c937','credly.com/badges/ad6dc6d1']) check(inBlock.some(h => h.includes(u)), `closing block has ${u}`);
-    const ct = await p.innerText('#contact'); for (const t of ['rkfshakti@gmail.com','shaktiprasadmohapatra_30695','MBA, Liverpool Business School','Agents that act.','Ethics by design']) check(ct.includes(t), `closing block shows ${t}`);
+    const ct = await p.innerText('#contact'); for (const t of ['rkfshakti@gmail.com','shaktiprasadmohapatra_30695','Alumni of Liverpool Business School','United Kingdom','Agents that act.','Ethics by design']) check(ct.includes(t), `closing block shows ${t}`);
     for (const u of ['firecrawl/firecrawl/pull/4067','Q00/ouroboros/pull/1748','thomas-villani/all2md/pull/187','seevee/cap_alerts/pull/60']) check(hrefs.some(h => h.endsWith(u)), `merged link ${u}`);
     check(await p.$$eval('h1', h => h.length) === 1, 'one top-level heading');
     const certs = await p.$$eval('.cert', c => c.map(x => ({ href: x.href, w: x.querySelector('img').getBoundingClientRect().width, src: x.querySelector('img').getAttribute('src') })));
