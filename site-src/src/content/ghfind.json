@@ -1,0 +1,28 @@
+{
+  "score": 72.1,
+  "beat": 85.4,
+  "total": 30919,
+  "asOf": "25 Nov 2026",
+  "dims": [
+    {
+      "label": "Contribution quality",
+      "value": 17.5,
+      "max": 27
+    },
+    {
+      "label": "Ecosystem impact",
+      "value": 14.3,
+      "max": 20
+    },
+    {
+      "label": "Original and led projects",
+      "value": 12.1,
+      "max": 18
+    },
+    {
+      "label": "Activity authenticity",
+      "value": 15.8,
+      "max": 17
+    }
+  ]
+}

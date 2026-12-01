@@ -5,3 +5,4 @@ dist/
 .tanstack/
 .wrangler/
 *.log
+v-*.png
